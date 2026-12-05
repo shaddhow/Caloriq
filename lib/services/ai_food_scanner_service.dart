@@ -51,7 +51,7 @@ class AiFoodScannerService {
     required String apiKey,
   }) async {
     final url = Uri.parse(
-      'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=$apiKey',
+      'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey',
     );
 
     final base64Image = base64Encode(imageBytes);
@@ -165,6 +165,7 @@ Respond strictly with a single valid JSON object in this exact schema (no markdo
         totalProtein: 22.0,
         totalFat: 20.0,
         confidence: 0.93,
+        isFallback: true,
         omitAdvice: 'Reduce butter paneer gravy and reduce chapati count by one',
         omitSavingsKcal: 140,
         volumeSwapAdvice: 'Swap 1 chapati for a large bowl of cucumber-onion raita to double food volume while saving 140 kcal!',
@@ -183,6 +184,7 @@ Respond strictly with a single valid JSON object in this exact schema (no markdo
         totalProtein: 42.0,
         totalFat: 14.0,
         confidence: 0.96,
+        isFallback: true,
         omitAdvice: 'Cut creamy mayonnaise or heavy dressing in half and use olive oil & lemon juice',
         omitSavingsKcal: 110,
         volumeSwapAdvice: 'Swap croutons for extra spinach and cherry tomatoes to maximize volume while slashing calories!',
@@ -201,6 +203,7 @@ Respond strictly with a single valid JSON object in this exact schema (no markdo
         totalProtein: 38.0,
         totalFat: 18.0,
         confidence: 0.94,
+        isFallback: true,
         omitAdvice: 'Limit pita bread to 1 piece and avoid extra garlic mayonnaise sauce',
         omitSavingsKcal: 130,
         volumeSwapAdvice: 'Swap extra pita bread for a large bowl of crunchy fattoush salad and grilled tomatoes!',
@@ -220,6 +223,7 @@ Respond strictly with a single valid JSON object in this exact schema (no markdo
         totalProtein: 34.0,
         totalFat: 15.0,
         confidence: 0.95,
+        isFallback: true,
         omitAdvice: 'Reduce white rice by one-third and avoid excess gravy oil to save ~150 kcal',
         omitSavingsKcal: 150,
         volumeSwapAdvice: 'Swap one-third of the rice for a fresh bowl of cucumber salad or boiled chickpeas to increase fullness while saving 150 kcal!',
@@ -245,7 +249,7 @@ Respond strictly with a single valid JSON object in this exact schema (no markdo
     if (apiKey != null && apiKey.isNotEmpty) {
       try {
         final url = Uri.parse(
-          'https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=$apiKey',
+          'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=$apiKey',
         );
 
         final prompt = '''

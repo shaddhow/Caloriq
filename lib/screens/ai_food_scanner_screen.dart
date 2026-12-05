@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 import '../models/scanned_meal_result.dart';
-import '../providers/meal_provider.dart';
+import '../providers/meal_log_provider.dart';
 import '../providers/user_profile_provider.dart';
 import '../services/ai_food_scanner_service.dart';
 import '../utils/app_theme.dart';
@@ -576,6 +576,25 @@ class _AiFoodScannerScreenState extends State<AiFoodScannerScreen>
                             ),
                           ),
                           const SizedBox(width: 8),
+                          if (result.isFallback) ...[
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 8, vertical: 3),
+                              decoration: BoxDecoration(
+                                color: Colors.amber.withValues(alpha: 0.2),
+                                borderRadius: BorderRadius.circular(8),
+                              ),
+                              child: const Text(
+                                'Demo Estimate',
+                                style: TextStyle(
+                                  color: Colors.amber,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
+                          ],
                           Text(
                             'Estimated ${result.items.length} items',
                             style: TextStyle(

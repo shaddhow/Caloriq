@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/user_profile.dart';
-import '../providers/user_provider.dart';
+import '../providers/user_profile_provider.dart';
 import '../utils/app_theme.dart';
 import '../utils/calculators.dart';
 import '../widgets/custom_button.dart';
