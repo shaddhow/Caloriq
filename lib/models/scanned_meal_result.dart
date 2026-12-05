@@ -12,6 +12,7 @@ class ScannedMealResult {
   final String volumeSwapAdvice;
   final String healthInsight;
   final double confidence;
+  final bool isFallback;
 
   const ScannedMealResult({
     required this.mealName,
@@ -25,6 +26,7 @@ class ScannedMealResult {
     required this.volumeSwapAdvice,
     required this.healthInsight,
     this.confidence = 0.92,
+    this.isFallback = false,
   });
 
   Map<String, dynamic> toMap() {
@@ -40,6 +42,7 @@ class ScannedMealResult {
       'volumeSwapAdvice': volumeSwapAdvice,
       'healthInsight': healthInsight,
       'confidence': confidence,
+      'isFallback': isFallback,
     };
   }
 
@@ -59,6 +62,7 @@ class ScannedMealResult {
       volumeSwapAdvice: map['volumeSwapAdvice'] ?? '',
       healthInsight: map['healthInsight'] ?? '',
       confidence: (map['confidence'] as num?)?.toDouble() ?? 0.90,
+      isFallback: map['isFallback'] as bool? ?? false,
     );
   }
 }

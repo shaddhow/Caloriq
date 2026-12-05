@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../models/food_item.dart';
-import '../providers/meal_provider.dart';
+import '../providers/meal_log_provider.dart';
 import '../providers/user_profile_provider.dart';
 import '../services/ai_food_scanner_service.dart';
 import '../utils/app_theme.dart';

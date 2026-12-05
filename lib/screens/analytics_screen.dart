@@ -2,7 +2,7 @@ import 'package:fl_chart/fl_chart.dart';
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/meal_log_provider.dart';
-import '../providers/user_provider.dart';
+import '../providers/user_profile_provider.dart';
 import '../utils/app_theme.dart';
 import '../widgets/custom_card.dart';
 import '../widgets/glassy_badge.dart';
